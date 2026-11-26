@@ -1,6 +1,6 @@
 # Course progress
 
-33 of 72 topics learned. Topics 1–33 were learned in course order; the remaining topics are learned in **product order**, each just before the Lampus build phase that uses it (see "Build phases" and "Learning order" in `docs/lampus-product.md`). Labs for topics 1–33 are backfilled inside those phases.
+34 of 72 topics learned. Topics 1–33 were learned in course order; the remaining topics are learned in **product order**, each just before the Lampus build phase that uses it (see "Build phases" and "Learning order" in `docs/lampus-product.md`). Labs for topics 1–33 are backfilled inside those phases.
 
 Columns: **Learned** = date I studied it · **Lab** = built in this repo · **Note** = one-page note written.
 
@@ -8,15 +8,15 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 
 | # | Topic | Learned | Lab | Note |
 | --- | --- | --- | --- | --- |
-| 1 | Scalability: vertical vs horizontal | 2026-10 | [ ] | [ ] |
-| 2 | Load balancing | 2026-10 | [ ] | [ ] |
-| 3 | Caching strategies | 2026-10 | [ ] | [ ] |
-| 4 | SQL vs NoSQL | 2026-10 | [ ] | [ ] |
-| 5 | Message queues and pub/sub | 2026-10 | [ ] | [ ] |
-| 6 | CAP theorem and consistency | 2026-10-07 | [ ] | [ ] |
+| 1 | Scalability: vertical vs horizontal | 2026-10 | [x] | [ ] |
+| 2 | Load balancing | 2026-10 | [x] | [ ] |
+| 3 | Caching strategies | 2026-10 | [x] | [ ] |
+| 4 | SQL vs NoSQL | 2026-10 | [x] | [ ] |
+| 5 | Message queues and pub/sub | 2026-10 | [x] | [ ] |
+| 6 | CAP theorem and consistency | 2026-10-07 | [x] | [ ] |
 | 7 | Sharding and replication | 2026-10-09 | [ ] | [ ] |
-| 8 | Rate limiting | 2026-10-09 | [ ] | [ ] |
-| 9 | API design: REST, gRPC, streaming | 2026-10-10 | [ ] | [ ] |
+| 8 | Rate limiting | 2026-10-09 | [x] | [ ] |
+| 9 | API design: REST, gRPC, streaming | 2026-10-10 | [x] | [ ] |
 
 ## 2. ML and LLM fundamentals (7/7)
 
@@ -37,9 +37,9 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 | 17 | Batch vs streaming pipelines | 2026-10-25 | [ ] | [ ] |
 | 18 | Document ingestion: parsing PDFs, tables, OCR | 2026-10-28 | [ ] | [ ] |
 | 19 | Data quality, labeling, curation | 2026-10-29 | [ ] | [ ] |
-| 20 | Vector databases and ANN indexes (HNSW, IVF) | 2026-10-30 | [ ] | [ ] |
+| 20 | Vector databases and ANN indexes (HNSW, IVF) | 2026-10-30 | [x] | [ ] |
 | 21 | Feature stores | 2026-10-31 | [ ] | [ ] |
-| 22 | Data versioning and lineage | 2026-11-02 | [ ] | [ ] |
+| 22 | Data versioning and lineage | 2026-11-02 | [x] | [ ] |
 | 23 | Synthetic data generation | 2026-11-04 | [ ] | [ ] |
 
 ## 4. Training and adaptation (7/7)
@@ -67,12 +67,12 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 | 37 | Speculative decoding | | [ ] | [ ] |
 | 38 | Model routing, cascades, GPU autoscaling | | [ ] | [ ] |
 
-## 6. LLM application patterns (0/8)
+## 6. LLM application patterns (1/8)
 
 | # | Topic | Learned | Lab | Note |
 | --- | --- | --- | --- | --- |
-| 39 | Context engineering | **next** | [ ] | [ ] |
-| 40 | Structured outputs and JSON schemas | | [ ] | [ ] |
+| 39 | Context engineering | 2026-11-25 | [ ] | [ ] |
+| 40 | Structured outputs and JSON schemas | **next** | [ ] | [ ] |
 | 41 | RAG: chunking, hybrid search, reranking | | [ ] | [ ] |
 | 42 | Agentic RAG and GraphRAG | | [ ] | [ ] |
 | 43 | Tool use and MCP | | [ ] | [ ] |
