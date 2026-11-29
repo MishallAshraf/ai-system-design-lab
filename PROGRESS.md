@@ -22,10 +22,10 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 
 | # | Topic | Learned | Lab | Note |
 | --- | --- | --- | --- | --- |
-| 10 | Training vs inference, prefill vs decode | 2026-10-12 | [ ] | [ ] |
+| 10 | Training vs inference, prefill vs decode | 2026-10-12 | [x] | [ ] |
 | 11 | Embeddings | 2026-10-13 | [x] | [ ] |
 | 12 | Transformer and attention basics | 2026-10-14 | [ ] | [ ] |
-| 13 | Tokens, context windows, long context | 2026-10-16 | [ ] | [ ] |
+| 13 | Tokens, context windows, long context | 2026-10-16 | [x] | [ ] |
 | 14 | Reasoning models and test-time compute | 2026-10-20 | [ ] | [ ] |
 | 15 | Model selection: API vs open-weight, small vs large | 2026-10-23 | [ ] | [ ] |
 | 16 | Mixture of experts and multimodal models | 2026-10-24 | [ ] | [ ] |

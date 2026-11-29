@@ -13,6 +13,30 @@ Lampus is a bilingual (English and Urdu / Roman Urdu) AI tutoring platform for s
 - **Parents:** weekly progress reports.
 - **Schools:** separate private workspaces with their own curriculum, limits and billing.
 
+## Why Lampus, not ChatGPT, Claude or Gemini
+
+Students already use general chatbots for homework, including to get Urdu explanations of English-medium textbooks ([Express Tribune, 2026](https://tribune.com.pk/story/2636756/the-ai-tutor-in-pocket)). All three big apps now have a tutoring mode: Claude's Learning Mode (April 2025), ChatGPT's Study Mode (July 2025) and Gemini's Guided Learning (August 2025). They ask questions back instead of answering at once, but the student can switch the mode off, and experts can't yet say whether they help students master hard subjects ([TechCrunch](https://techcrunch.com/2025/07/29/openai-launches-study-mode-in-chatgpt), [TechCrunch](https://techcrunch.com/2025/08/06/google-takes-on-chatgpts-study-mode-with-new-guided-learning-tool-in-gemini/), [Tom's Guide](https://www.tomsguide.com/ai/claudes-new-learning-modes-take-on-chatgpts-study-mode-heres-what-they-do), [AOL roundup](https://www.aol.com/articles/open-ai-google-anthropic-offer-090000613.html)).
+
+Lampus runs on the same kind of models, so it can't win on intelligence. It has to win where a general chatbot is a poor fit for a Pakistani school:
+
+| | General chatbots | Lampus |
+| --- | --- | --- |
+| Source | The whole internet | The student's own textbook, with the printed page |
+| Syllabus | General | The board's chapters and exam style |
+| Language | Urdu works; texting-style Roman Urdu not tested by me | Built and measured for how students text ("kesy krty hn") |
+| Answers | Study mode is a toggle the student can turn off | Hints only, enforced by the system; the school decides, not the student |
+| Progress | Only the student sees it | Teachers see who is stuck on what; parents get reports |
+| Who pays | The student, or the free tier | The school or tutor, per student |
+| Safety | General rules, built for adults | Built for minors: consent, data deletion, no personal data in logs |
+
+**Honest limits:**
+
+- **The customer is the school, not the student.** A student who wants answers will still prefer ChatGPT. Lampus wins when a school or tuition centre requires it, for the reports and the no-answers guarantee.
+- **Not measured yet.** No evidence so far that Lampus students learn more. Phase 3 (pilot, my own golden set, a calibrated grader) is where that gets tested.
+- **The textbook is a placeholder.** OpenStax Prealgebra is American and non-commercial; a launch needs a Pakistani board textbook (for example Punjab's PCTB) with permission.
+- **The big apps keep improving and are free.** The lasting edge is being inside schools, matching the syllabus, and the progress data that builds up, not the AI.
+- **Next check, before Phase 3:** ask 3 teachers or tuition-centre owners and 5 students whether they would require or pay for a tutor that answers only from the textbook, never gives answers, and shows the teacher who's stuck.
+
 ## Topic-to-feature map
 
 | Branch | Where it shows up in Lampus |
