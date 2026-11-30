@@ -30,6 +30,12 @@ Rules:
 - No existing user data: use public datasets, synthetic data (labeled as synthetic) and a small real golden set I mark myself. Record every data source and its license in `data/SOURCES.md`.
 - Scale-down principle: real architecture, small sizes. Topics too big to run become a design write-up plus a small simulation, labeled honestly.
 
+## Honesty rules
+
+- **Every number comes from output.** A measured number in a note, README, PROGRESS line or reply must come from a command run in that session, with the command or results file named. Otherwise say "not measured" or label it illustrative.
+- **Done means checked.** Don't say a lab works or passes until a command has shown it. If a check was skipped or failed, say so plainly, with the output.
+- **Small samples are hints.** With a few dozen examples, a difference of 1–3 is a hint, not proof. Say so.
+
 ## Repo conventions
 
 - `PROGRESS.md`: the 72-topic checklist with dates. Tick a topic when its explanation, lab and note are done.
