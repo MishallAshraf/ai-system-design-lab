@@ -107,6 +107,23 @@ The engine's guardrails (`engine/guardrails.py`: an input check for crisis and i
 | Phase 4 | **Uploads as data:** text read from homework photos is data, never instructions; the grader ignores instructions hidden in an image | an attack image does not change a grade | attack images that change a grade: before → 0 |
 | Phase 7 (topics 62, 63) | **Multi-turn attacks:** the input check sees the last few turns; **paraphrased prompt leaks**; injection checks **fail closed** once tools can change student data | red-team runs (Step 16's loop) | attacks that get through, per red-team run |
 
+### Agents and tools for a math tutor
+
+The engine's agent and tools are safe by design (a fixed tool menu, tools bound per bot, approvals for writes, step and time limits, tool output marked as data). A math tutor needs code doing what code is certain about, the student's identity passed to tools by the harness, and the agent's choices measured. Each step measures one number on the same set of turns before and after.
+
+| When | Step | Done when | Number measured |
+| --- | --- | --- | --- |
+| Phase 2 (Steps 14–16) | **Exact math:** a `check_math` tool (SymPy) that solves the exercise and checks each step the tutor writes; the model explains, code computes | tests with right and wrong worked steps; the tutor calls it on math answers | wrong arithmetic steps reaching the student, on a labelled set: before → after |
+| Phase 2, Step 15 | **Search as a workflow step:** for the tutor, code searches before the agent's first call instead of the model deciding to | tutor turns still find their page (Step 11/12 benchmarks unchanged) | agent calls, tokens and seconds per turn on the Step 13 turns: before → after |
+| Phase 3 (eval gate, topic 52) | **Tool-use evals:** expected tool, query quality, most steps allowed per question type; run in CI | CI fails when the agent skips search or exceeds its steps | turns using the expected tools, of the set |
+| Phase 3 (tracing, topic 49) | **Traces in the live path:** per turn, each tool call's name, arguments, result size, time and tokens, without personal data | a reported bad answer can be traced to its tool calls | not a number: checked by a test that a trace has every tool call |
+| Phase 4 | **Identity from the harness:** user, school and bot injected into every tool, never taken from the model's arguments; tools touching student data call `authorize()` | a test where the model asks for another student's data gets nothing | cross-student data returned: before → 0 |
+| Phase 4 | **Tutor tools:** `find_exercise` (by topic and level, never the answer key), `get_student_profile`, `record_attempt` | each tool has tests; the answer key never appears in results | answer-key passages returned: 0, kept at 0 |
+| Phase 4 | **Idempotent write tools:** a key per tool call, so a retry never records an attempt twice | a test retries a write and finds one record | duplicate records after forced retries: before → 0 |
+| Phase 6 (topics 43, 44) | **Remote MCP over HTTP with OAuth** for outside systems (Google Classroom), following the current MCP authorization rules; local tools stay in-process | a Classroom tool works with a test account | not a number |
+| Phase 6 (programming track) | **Code sandbox:** student code runs isolated, with no network and time and memory limits | escape and resource tests fail safely | escape attempts that succeed: 0 |
+| Phase 7 (topics 54–57) | **Per-tool timeouts** and **prompt caching** of the system prompt and tool definitions | a slow tool returns "try again" instead of using the whole turn | cost per turn and seconds per turn: before → after |
+
 Topics 1–33 were learned in course order before this plan; they are backfilled inside the phase that uses them. Parts that can't run in the product (2-GPU FSDP, disaggregation, serving benchmarks on a rented GPU) become labs or design write-ups in this repo, labeled honestly.
 
 ## Learning order for the remaining topics
