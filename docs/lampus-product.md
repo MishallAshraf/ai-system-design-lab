@@ -69,12 +69,43 @@ Lampus is built in the order a real product needs things, not in course order. E
 | --- | --- | --- |
 | 1. Solid foundations | Engine runs on Linux and in Codespaces; Postgres + pgvector instead of Chroma/SQLite; Redis cache; queue worker; Docker Compose; CI; a load test | 1–9, 20, 22 |
 | 2. Tutor MVP | A tutor bot over one OpenStax textbook with page citations, Urdu-aware token budgets, thinking only for hard math, hints instead of answers | 10, 11, 13, 14, 15, 18, **39, 40, 41, 61** |
-| 3. Safe to pilot | Golden set I mark myself, LLM grader calibrated against my marks, tracing, eval gate in CI, parental consent, data deletion, no personal data in logs | **47, 48, 49, 52, 60** |
+| 3. Safe to pilot | Golden set I mark myself, LLM grader calibrated against my marks, tracing, eval gate in CI, school workspaces and guardrails for children (see below), parental consent, data deletion, no personal data in logs | **47, 48, 49, 52, 60**; backfills 3, 6, 7 |
 | Pilot | 3–5 of my tutoring students | |
 | 4. Grading and personalization | Photographed homework grading, mastery tracking, next-exercise recommender, A/B tests of hint styles, drift monitoring | 16, 17, 19, 21, 23, **50, 53, 67** |
 | 5. Own models | Fine-tune and distill a small tutor, self-host it with one adapter per subject, route between it and API models | 12, 24–33, **34, 35, 36, 37, 38, 70** |
 | 6. Agents and teacher tools | Lesson planner, MCP tools and Google Classroom, learning memory, research assistant, parent/teacher help desk, school-wide search, programming track | **42, 43, 44, 45, 46, 51, 66, 68, 69, 72** |
 | 7. Scale and hardening | Latency budgets, fallbacks, caching, cost per student, quotas per school, graceful degradation, injection defense, agent permissions, red teaming, audit trail, cheating detection | **54–59, 62–65, 71** |
+
+### Phase 3 plan: school workspaces
+
+Today the engine knows one organisation: `admin` is global, so an admin may use, build and audit every bot, and access is checked separately in each route (`admin_user`, `can_use`, `owns_thread` in the Lampus repo's `engine/api.py` and `engine/auth.py`). That is fine while I am the only tutor. It has to change before the pilot, so the pilot runs on the same permission model a second school would use. Built with topic 60 (retrieval access control), backfilling topics 3, 6 and 7 where they apply.
+
+| Step | What | Done when | Number measured |
+| --- | --- | --- | --- |
+| a. Schools and roles | `schools` and `memberships(user, school, role)` with roles `school_admin`, `teacher`, `student` (`parent` comes with consent); `school_id` on bots, builds, conversations and audit rows; a migration that puts today's data in one school (my tutoring) | migration runs twice without change; existing tests pass | rows without a school: all → 0 |
+| b. One `authorize()` | `authorize(user, action, resource)`: school first, then role, then relation (owner of the conversation); deny by default; every route calls it instead of its own check; another school's resource answers 404 | a test lists every API route and fails if one does not call `authorize()`; a cross-school test signs in to school A and requests school B's bots, conversations, builds and audit log | cross-school requests that succeed: before → 0 (before is measured by running the new test on today's code) |
+| c. Postgres as the second wall | row-level security on school-owned tables, `FORCE`d, the app connecting as a non-owner role, the school set per transaction (`SET LOCAL`, safe with the connection pool) | a test turns the app's check off and still gets no school-B rows | school-B rows returned with the app check removed: before → 0 |
+| d. Search by school | vector and keyword search refuse a collection that is not in the user's school, in the search tool itself, not only in the route | a tool called with school A's user and school B's collection returns nothing and is logged | cross-school passages returned: before → 0 |
+| e. Pilot guards | the API refuses to start off localhost without the `Secure` cookie; idle timeout on sessions; a bot for students needs an approver other than the admin who built it | each guard has a test | not a number: each guard checked by its test |
+
+Later phases keep their parts: teacher-of-class and parent-of-student relations (Phase 3 consent, Phase 6 teacher tools), Google sign-in, invites and per-school API keys (Phase 6), admin passkeys and smarter login limits (Phase 7). Separate databases per school are not planned: shared tables with `school_id` and row-level security fit Lampus's size; revisit only if a school needs its data kept apart by contract.
+
+### Guardrails for a children's tutor
+
+The engine's guardrails (`engine/guardrails.py`: an input check for crisis and injection, tool output marked as data, a canary on the output, plus the fact check and approvals) were built for adult English bots. A tutor for Pakistani school students needs more. Each step measures its guard on labelled cases: misses and false alarms, before and after.
+
+| When | Step | Done when | Number measured |
+| --- | --- | --- | --- |
+| Phase 2, Step 16 (topic 61) | **Hints, not answers:** an output check that spots a full solution to an exercise and has it rewritten as a hint | runs on every tutor answer; labelled answer-seeking questions in a test | answers given away: before → after, on the answer-seeking set |
+| Phase 2, Step 16 | **Nothing unchecked on screen:** for student bots, text reaches the browser only after the checks (or sentence by sentence, each checked) | a test shows a removed draft never reaches the client | wait before the first visible text: before → after, in seconds |
+| Phase 3, before the pilot | **Lampus guard test set:** about 100 tutor cases, English and Roman Urdu (synthetic, labelled), including real-sounding crisis wording; run in CI next to the eval gate (topic 52) | CI fails when a guard misses a crisis case | crisis misses and false alarms on the set: today's guard → after the steps below |
+| Phase 3, before the pilot | **Crisis in Roman Urdu:** first-person crisis phrases as students text them, next to the English list | the Roman Urdu crisis cases are caught with the classifier switched off | Roman Urdu crisis cases caught with patterns alone: 0 → all |
+| Phase 3, before the pilot | **Local crisis reply:** the reply in the student's language, with Pakistani numbers confirmed with each service before use (published numbers conflict), set per school | a test checks the reply's language and numbers per school | not a number: checked by its test |
+| Phase 3, before the pilot | **A person is told:** the school names an adult (teacher or counsellor) who is alerted on a crisis, with the student's consent rules (comes with parental consent) | an alert reaches the named adult in a test; logged without the message text | time from message to alert, in seconds |
+| Phase 3 (topic 60) | **Personal data:** phone numbers, addresses and other students' names detected and redacted in what is stored and logged, and blocked in answers | redaction tests | personal data left in a synthetic set of conversations: before → 0 |
+| Phase 3 | **Age-appropriate output:** an output check against a written policy for ages 10–16; an open safety classifier is tested against our cases before being trusted | runs on every tutor answer | unsuitable answers caught on a labelled set; false alarms on normal answers |
+| Phase 4 | **Uploads as data:** text read from homework photos is data, never instructions; the grader ignores instructions hidden in an image | an attack image does not change a grade | attack images that change a grade: before → 0 |
+| Phase 7 (topics 62, 63) | **Multi-turn attacks:** the input check sees the last few turns; **paraphrased prompt leaks**; injection checks **fail closed** once tools can change student data | red-team runs (Step 16's loop) | attacks that get through, per red-team run |
 
 Topics 1–33 were learned in course order before this plan; they are backfilled inside the phase that uses them. Parts that can't run in the product (2-GPU FSDP, disaggregation, serving benchmarks on a rented GPU) become labs or design write-ups in this repo, labeled honestly.
 
