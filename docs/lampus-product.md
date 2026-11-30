@@ -124,6 +124,21 @@ The engine's agent and tools are safe by design (a fixed tool menu, tools bound 
 | Phase 6 (programming track) | **Code sandbox:** student code runs isolated, with no network and time and memory limits | escape and resource tests fail safely | escape attempts that succeed: 0 |
 | Phase 7 (topics 54–57) | **Per-tool timeouts** and **prompt caching** of the system prompt and tool definitions | a slow tool returns "try again" instead of using the whole turn | cost per turn and seconds per turn: before → after |
 
+### The harness
+
+The harness is everything around the model: what it sees, the loop, the tools, saved state, limits, streaming and the record of what ran. Lampus's harness already saves every step, repairs a failed turn (`recover()`), locks each conversation, limits steps and time, and runs the fact check as a separate call. It is missing a record of what ran, a budgeted context about the student, and one clear home in the code.
+
+| When | Step | Done when | Number measured |
+| --- | --- | --- | --- |
+| Phase 2, Step 15 (topic 39) | **Context builder:** system prompt, student level, current lesson, summary, recent turns and pages fetched for this question, fitted to a token budget, most useful first | the tutor's prompt is built in one place; tests check the budget is kept | tokens per turn and pages still found, on the Step 13 turns: before → after |
+| Phase 2, Step 15 | **Trim old passages:** tool results from earlier turns are dropped or shortened; they can be searched again | a multi-turn test shows old passages gone and answers still cited | tokens per turn by turn 5 of a conversation: before → after |
+| Phase 3, first | **One harness package:** the loop, context, models, tools and state move from the stacked step files into `engine/harness/`; the step files stay as thin course examples; behaviour unchanged | every existing test passes unchanged; CI green | lines in the harness's turn path, and test count, before → after |
+| Phase 3 (tracing, topic 49) | **Model per call:** each call records the model that actually answered; an alert when the fallback answers | a test with a fake fallback shows it recorded and alerted | turns answered by the fallback, per day |
+| Phase 3 (eval gate, topic 52) | **Prompt versions:** each prompt (tutor, guard, fact check, summary) has a version id stored with each turn and in eval results | an eval run reports the versions it used | not a number: checked by a test |
+| Phase 3 | **Replay:** rerun a recorded turn with the same context, model and prompt versions, to debug a reported answer and test the fix on it | a recorded turn replays to the same tool calls with a fake model | not a number: checked by a test |
+| Phase 5 (topic 70) | **Model router:** one setting per graph node in the bot config (cheap guard, strong tutor, self-hosted where possible) replaces the separate model parameters | switching a node's model needs a config change only | cost and seconds per turn by routing choice |
+| Phase 7 (topic 57) | **Token budget per turn:** a ceiling per turn; at the ceiling the turn finishes with what it has | a test hits the ceiling and gets a finished answer | largest turn's tokens: before → capped |
+
 Topics 1–33 were learned in course order before this plan; they are backfilled inside the phase that uses them. Parts that can't run in the product (2-GPU FSDP, disaggregation, serving benchmarks on a rented GPU) become labs or design write-ups in this repo, labeled honestly.
 
 ## Learning order for the remaining topics
