@@ -26,8 +26,8 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 | 11 | Embeddings | 2026-10-13 | [x] | [ ] |
 | 12 | Transformer and attention basics | 2026-10-14 | [ ] | [ ] |
 | 13 | Tokens, context windows, long context | 2026-10-16 | [x] | [ ] |
-| 14 | Reasoning models and test-time compute | 2026-10-20 | [ ] | [ ] |
-| 15 | Model selection: API vs open-weight, small vs large | 2026-10-23 | [ ] | [ ] |
+| 14 | Reasoning models and test-time compute | 2026-10-20 | [x] | [ ] |
+| 15 | Model selection: API vs open-weight, small vs large | 2026-10-23 | [x] | [ ] |
 | 16 | Mixture of experts and multimodal models | 2026-10-24 | [ ] | [ ] |
 
 ## 3. Data layer (7/7)
@@ -72,7 +72,7 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 | # | Topic | Learned | Lab | Note |
 | --- | --- | --- | --- | --- |
 | 39 | Context engineering | 2026-11-25 | [ ] | [ ] |
-| 40 | Structured outputs and JSON schemas | 2026-11-26 | [ ] | [ ] |
+| 40 | Structured outputs and JSON schemas | 2026-11-26 | [x] | [ ] |
 | 41 | RAG: chunking, hybrid search, reranking | 2026-11-26 | [x] | [ ] |
 | 42 | Agentic RAG and GraphRAG | | [ ] | [ ] |
 | 43 | Tool use and MCP | | [ ] | [ ] |
