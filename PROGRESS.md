@@ -71,7 +71,7 @@ Columns: **Learned** = date I studied it · **Lab** = built in this repo · **No
 
 | # | Topic | Learned | Lab | Note |
 | --- | --- | --- | --- | --- |
-| 39 | Context engineering | 2026-11-25 | [ ] | [ ] |
+| 39 | Context engineering | 2026-11-25 | [x] | [ ] |
 | 40 | Structured outputs and JSON schemas | 2026-11-26 | [x] | [ ] |
 | 41 | RAG: chunking, hybrid search, reranking | 2026-11-26 | [x] | [ ] |
 | 42 | Agentic RAG and GraphRAG | | [ ] | [ ] |
