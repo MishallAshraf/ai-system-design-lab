@@ -68,13 +68,24 @@ Lampus is built in the order a real product needs things, not in course order. E
 | Phase | What gets built | Topics |
 | --- | --- | --- |
 | 1. Solid foundations | Engine runs on Linux and in Codespaces; Postgres + pgvector instead of Chroma/SQLite; Redis cache; queue worker; Docker Compose; CI; a load test | 1–9, 20, 22 |
-| 2. Tutor MVP | A tutor bot over one OpenStax textbook with page citations, Urdu-aware token budgets, thinking only for hard math, hints instead of answers | 10, 11, 13, 14, 15, 18, **39, 40, 41, 61** |
+| 2. Tutor MVP | A tutor bot over one OpenStax textbook with page citations, Urdu-aware token budgets, thinking only for hard math, hints instead of answers, and a web app a student can use (see below) | 10, 11, 13, 14, 15, 18, **39, 40, 41, 61** |
 | 3. Safe to pilot | Golden set I mark myself, LLM grader calibrated against my marks, tracing, eval gate in CI, school workspaces and guardrails for children (see below), parental consent, data deletion, no personal data in logs | **47, 48, 49, 52, 60**; backfills 3, 6, 7 |
 | Pilot | 3–5 of my tutoring students | |
 | 4. Grading and personalization | Photographed homework grading, mastery tracking, learner memory (see below), next-exercise recommender, A/B tests of hint styles, drift monitoring | 16, 17, 19, 21, 23, **45, 50, 53, 67** |
 | 5. Own models | Fine-tune and distill a small tutor, self-host it with one adapter per subject, route between it and API models | 12, 24–33, **34, 35, 36, 37, 38, 70** |
 | 6. Agents and teacher tools | Lesson planner, MCP tools and Google Classroom, research assistant, parent/teacher help desk, school-wide search, programming track | **42, 43, 44, 46, 51, 66, 68, 69, 72** |
 | 7. Scale and hardening | Latency budgets, fallbacks, caching, cost per student, quotas per school, graceful degradation, injection defense, agent permissions, red teaming, audit trail, cheating detection | **54–59, 62–65, 71** |
+
+### Phase 2 finish: a tutor a student can use
+
+The engine's web app (Step 12: sign-in, bot list, themed chat, streaming, sources) is built for admins trying bots. The tutor has no bot file yet: it exists only as the benchmarks' stand-in in code. These steps close Phase 2 with a tutor a student can sign in to and use, together with Step 15f (learner profile) and Step 16 (hints, not answers; nothing unchecked on screen).
+
+| Step | What | Done when | Number measured |
+| --- | --- | --- | --- |
+| Tutor bot file | `bots/lampus_tutor.yaml` with the settings Steps 13–15 measured: search first, the fact check, `check_math`, trimmed old passages, a context budget above 3,000 | the tutor appears in the app's bot list; a test loads the file and checks each setting | not a number: checked by its test |
+| Math on screen | answers rendered as Markdown with math (fractions, lists, bold), not raw symbols | a worked solution with fractions renders formatted; a test renders a saved tutor answer | saved tutor answers (Step 15c runs) shown with raw Markdown symbols: before → 0 |
+| Student view | students see only checked answers and their sources, never drafts or the agent's steps; admins still see both (with Step 16's "nothing unchecked on screen") | a test signs in as a student and finds no draft or step event in the stream | draft or step events reaching a student's browser: before → 0 |
+| Student accounts | an admin creates student accounts with grade and preferred language (`manage_users.py`); Step 15f's profile reads them. Self sign-up waits for Phase 3 (parental consent, data deletion), since the users are children | a student created with Roman Urdu gets the profile on their first turn | not a number: the 15f number covers it |
 
 ### Phase 3 plan: school workspaces
 
