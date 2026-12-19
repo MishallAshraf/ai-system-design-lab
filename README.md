@@ -63,3 +63,7 @@ Measured numbers from each lab will appear here as they're built.
 - `notes/` one-page notes per topic
 - `data/SOURCES.md` every dataset used, with its license
 - `docs/` product plan and design write-ups
+
+## Licence
+
+The code and notes are released under the [MIT License](LICENSE). Datasets listed in `data/SOURCES.md` keep their own licences.
