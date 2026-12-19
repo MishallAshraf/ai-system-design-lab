@@ -1,4 +1,4 @@
-// The search service's answer, as Lampus's API would ask for it over gRPC.
+// The search service's answer, as Camillo's API would ask for it over gRPC.
 syntax = "proto3";
 
 package lampus.search;

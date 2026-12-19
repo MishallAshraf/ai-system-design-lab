@@ -1,6 +1,6 @@
-# Lab 07: sharding Lampus by school
+# Lab 07: sharding Camillo by school
 
-Course topic 7 (sharding and partitioning). **A design write-up plus a small simulation.** Lampus runs on one Postgres and doesn't need shards yet. Running real shards would mean several database servers, which is outside this course's budget. So this lab decides *how* Lampus would be split when the time comes, and uses a simulation to choose the way schools are placed on shards. The school sizes are **synthetic**.
+Course topic 7 (sharding and partitioning). **A design write-up plus a small simulation.** Camillo runs on one Postgres and doesn't need shards yet. Running real shards would mean several database servers, which is outside this course's budget. So this lab decides *how* Camillo would be split when the time comes, and uses a simulation to choose the way schools are placed on shards. The school sizes are **synthetic**.
 
 ```bash
 python labs/07-sharding-by-school/simulate.py   # standard library only, about a second
@@ -10,7 +10,7 @@ python labs/07-sharding-by-school/simulate.py   # standard library only, about a
 
 Step 9 already spread the *reading* of searches over a replica. Writes all still go to one primary: messages, usage, audit rows, builds. Sharding splits the data itself over several primaries, so each one holds and writes only part of it.
 
-Lampus doesn't need this yet. Signs that it would:
+Camillo doesn't need this yet. Signs that it would:
 
 - writes on the primary keep it busy even after the slow queries are fixed;
 - the data, mostly chunks and their vectors, no longer fits one server's memory and disk at a sensible price;
@@ -20,7 +20,7 @@ Until then a single primary with replicas is simpler, and every query keeps work
 
 ## The shard key: `school_id`
 
-Almost everything in Lampus belongs to one school: its students, their conversations and usage, the school's bots, documents and chunks. A school's queries never need another school's data. So `school_id` is the shard key: every row of a school lives on the same shard, and a request touches one shard only.
+Almost everything in Camillo belongs to one school: its students, their conversations and usage, the school's bots, documents and chunks. A school's queries never need another school's data. So `school_id` is the shard key: every row of a school lives on the same shard, and a request touches one shard only.
 
 The schema has no `school_id` yet. Schools become tenants in a later phase, and this column comes with them.
 

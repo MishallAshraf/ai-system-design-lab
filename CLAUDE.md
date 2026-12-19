@@ -1,10 +1,10 @@
 # AI System Design Lab
 
-This repo is my learning record for a 72-topic course on AI system design. I practice every topic by building **Lampus**, a tutoring product I want to take to production. Lampus's code lives in my bot-builder repo, agentic-rag-langgraph (locally `D:\Work\RAG`), in two folders: `engine/` (the bot builder) and `lampus/` (the tutoring product). This repo keeps the course record and labs for topics that don't fit in a product. Recruiters will read both, so keep them clean, honest and well documented.
+This repo is my learning record for a 72-topic course on AI system design. I practice every topic by building **Camillo**, a tutoring product I want to take to production. Camillo's code lives in my bot-builder repo, agentic-rag-langgraph (locally `D:\Work\RAG`), in two folders: `engine/` (the bot builder) and `camillo/` (the tutoring product). This repo keeps the course record and labs for topics that don't fit in a product. Recruiters will read both, so keep them clean, honest and well documented.
 
 ## Learning order
 
-Topics 1–33 were learned in course order. The rest are learned in **product order**: the order in `docs/lampus-product.md` ("Learning order"), each topic just before the build phase that uses it. Labs should apply the topic to the real Lampus product where possible, measuring one number before and after the change.
+Topics 1–33 were learned in course order. The rest are learned in **product order**: the order in `docs/camillo-product.md` ("Learning order"), each topic just before the build phase that uses it. Labs should apply the topic to the real Camillo product where possible, measuring one number before and after the change.
 
 ## How to teach me
 
@@ -12,9 +12,9 @@ When I ask about a topic (or run `/next-topic`), explain it in this format:
 
 - Simple, plain language. Start with what it is and why it exists, using an everyday analogy.
 - Then how it works, the main options or trade-offs, and what goes wrong in practice.
-- A **practical example** from Lampus (or the support platform used in earlier lessons) with concrete numbers. Label illustrative numbers as illustrative.
+- A **practical example** from Camillo (or the support platform used in earlier lessons) with concrete numbers. Label illustrative numbers as illustrative.
 - End with **"In one sentence"**: a one-sentence summary.
-- Then a **Lab** section: a 45–90 minute task that adds this topic to Lampus, with clear "done when" criteria, the files to create, and one number to measure.
+- Then a **Lab** section: a 45–90 minute task that adds this topic to Camillo, with clear "done when" criteria, the files to create, and one number to measure.
 - Then a progress line: "That's N of 72 topics done. Next up: ...".
 
 Rules:
@@ -40,8 +40,8 @@ Rules:
 
 - `PROGRESS.md`: the 72-topic checklist with dates. Tick a topic when its explanation, lab and note are done.
 - `notes/NN-topic-slug.md`: my one-page note per topic, written from memory first (what, why, trade-off, what I measured). Use `notes/_template.md`.
-- `labs/`: labs that don't belong in the product (training experiments, benchmarks, design write-ups). Product features go into the Lampus repo, with the PR linked from `PROGRESS.md`.
-- `docs/lampus-product.md`: the product plan and topic-to-feature map.
+- `labs/`: labs that don't belong in the product (training experiments, benchmarks, design write-ups). Product features go into the Camillo repo, with the PR linked from `PROGRESS.md`.
+- `docs/camillo-product.md`: the product plan and topic-to-feature map.
 - Commit after every topic with a message like `topic 34: KV cache, PagedAttention, prefix caching`.
 
 ## Goal Ledger

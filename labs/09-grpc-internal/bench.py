@@ -2,7 +2,7 @@
 
     python bench.py          # generates the gRPC code, starts both servers, runs the benchmark
 
-The hop: Lampus's API asks a search service for the passages that answer a
+The hop: Camillo's API asks a search service for the passages that answer a
 question. The answer is 5 passages (about 120 words each) and the question's
 embedding (384 floats). Both servers return the same synthetic answer:
 

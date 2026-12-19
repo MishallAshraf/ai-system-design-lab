@@ -1,6 +1,6 @@
 # Course progress
 
-37 of 72 topics learned. Topics 1–33 were learned in course order; the remaining topics are learned in **product order**, each just before the Lampus build phase that uses it (see "Build phases" and "Learning order" in `docs/lampus-product.md`). Labs for topics 1–33 are backfilled inside those phases.
+37 of 72 topics learned. Topics 1–33 were learned in course order; the remaining topics are learned in **product order**, each just before the Camillo build phase that uses it (see "Build phases" and "Learning order" in `docs/camillo-product.md`). Labs for topics 1–33 are backfilled inside those phases.
 
 Columns: **Learned** = date I studied it · **Lab** = built in this repo · **Note** = one-page note written.
 

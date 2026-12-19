@@ -1,8 +1,8 @@
-"""Sharding Lampus by school: a simulation (course topic 7).
+"""Sharding Camillo by school: a simulation (course topic 7).
 
     python labs/07-sharding-by-school/simulate.py
 
-Lampus's data belongs to schools: students, conversations, usage, documents.
+Camillo's data belongs to schools: students, conversations, usage, documents.
 One Postgres holds it all today. When it can't, the data is split over several
 servers (shards), with every row of one school on the same shard, so a
 school's queries never need two servers.

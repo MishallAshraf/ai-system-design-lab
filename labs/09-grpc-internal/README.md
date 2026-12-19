@@ -1,6 +1,6 @@
-# Lab 09: gRPC for Lampus's internal hops?
+# Lab 09: gRPC for Camillo's internal hops?
 
-Course topic 9 (API design: REST, gRPC, versioning). Lampus's public API work (`/v1`, idempotency keys, signed webhooks) went into the product in Step 10 ([ADR 0032](https://github.com/MishallAshraf/agentic-rag-langgraph/blob/phase-1/docs/adr/0032-api-v1-idempotency-and-signed-webhooks.md)). This lab covers the question left over: should the calls *between Lampus's own services* use gRPC instead of REST? **A design decision plus a small benchmark,** on synthetic data, on a laptop.
+Course topic 9 (API design: REST, gRPC, versioning). Camillo's public API work (`/v1`, idempotency keys, signed webhooks) went into the product in Step 10 ([ADR 0032](https://github.com/MishallAshraf/agentic-rag-langgraph/blob/phase-1/docs/adr/0032-api-v1-idempotency-and-signed-webhooks.md)). This lab covers the question left over: should the calls *between Camillo's own services* use gRPC instead of REST? **A design decision plus a small benchmark,** on synthetic data, on a laptop.
 
 ```bash
 cd labs/09-grpc-internal
@@ -11,11 +11,11 @@ python -m venv .venv
 
 ## REST and gRPC in one paragraph
 
-REST, as Lampus uses it, is HTTP requests with JSON bodies: readable, easy to try with `curl`, and understood by every language and browser. gRPC is a remote-call framework: the service and its messages are described in a `.proto` file, code is generated from it for each language, and by default the messages travel as Protocol Buffers, a compact binary format ([gRPC docs](https://grpc.io/docs/what-is-grpc/introduction/)). It has four kinds of call: one request and one reply, a stream of replies, a stream of requests, or both streaming ([core concepts](https://grpc.io/docs/what-is-grpc/core-concepts/)). The trade: smaller, typed messages and a fixed contract, against a binary format you can't read by eye and an extra build step.
+REST, as Camillo uses it, is HTTP requests with JSON bodies: readable, easy to try with `curl`, and understood by every language and browser. gRPC is a remote-call framework: the service and its messages are described in a `.proto` file, code is generated from it for each language, and by default the messages travel as Protocol Buffers, a compact binary format ([gRPC docs](https://grpc.io/docs/what-is-grpc/introduction/)). It has four kinds of call: one request and one reply, a stream of replies, a stream of requests, or both streaming ([core concepts](https://grpc.io/docs/what-is-grpc/core-concepts/)). The trade: smaller, typed messages and a fixed contract, against a binary format you can't read by eye and an extra build step.
 
 ## The hop measured
 
-Today Lampus's search runs inside the API process: there is no internal network hop yet. The first one comes when search, or the embedding model, moves into its own service. So the benchmark imitates that call: the API asks the search service for the passages answering a question, and gets back 5 passages (about 120 words each) plus the question's embedding, 384 floats.
+Today Camillo's search runs inside the API process: there is no internal network hop yet. The first one comes when search, or the embedding model, moves into its own service. So the benchmark imitates that call: the API asks the search service for the passages answering a question, and gets back 5 passages (about 120 words each) plus the question's embedding, 384 floats.
 
 The same synthetic answer is served three ways ([search.proto](search.proto), [bench.py](bench.py)):
 
@@ -41,7 +41,7 @@ Where the bytes go:
 - The 384-float vector is 8,035 bytes as JSON (each float written out as about 20 characters) and 1,536 bytes as protobuf (4 bytes each). That's most of the difference.
 - Rounding the vector to 6 decimals brings JSON to 7,957 bytes, still 40% more than protobuf. Protobuf's floats are 32-bit, so it also carries less precision than full JSON; 32-bit is what embeddings are stored as anyway.
 
-## What this means for Lampus
+## What this means for Camillo
 
 - **gRPC is 2.4× smaller and about 4× faster per call here.** About a third of REST's extra time is FastAPI encoding the response (3.9 ms → 2.6 ms pre-encoded); the rest is HTTP/1.1 and JSON parsing.
 - **But the hop is tiny next to a turn.** A turn took a median 7.4 s under load in Step 9, mostly the model. Saving 2.9 ms is 0.04% of that. Search is called once or twice per turn, so the protocol can't make students' answers noticeably faster.

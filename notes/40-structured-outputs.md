@@ -10,6 +10,6 @@
 
 ## Trade-offs and what goes wrong
 
-## In Lampus
+## In Camillo
 
 ## What I measured
